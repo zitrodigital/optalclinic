@@ -1,5 +1,5 @@
 /**
- * Optal Clinic PWA Service Worker (v2.3)
+ * Optal Clinic PWA Service Worker (v2.4)
  * - Cache-first for local static assets (./, ./index.html, ./manifest.json, ./images/logo.png)
  * - Network-first with cache fallback for CDN scripts/fonts
  * - Network-only for Google Apps Script API calls (never cache PIN/admin/lookup responses)

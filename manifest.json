@@ -6,7 +6,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f8fafc",
+  "background_color": "#ffffff",
   "theme_color": "#0f766e",
   "categories": ["health", "medical", "lifestyle"],
   "icons": [
@@ -20,7 +20,7 @@
       "src": "./images/logo.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
