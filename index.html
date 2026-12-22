@@ -1,4 +1,4 @@
-<!-- VERSION: 2.4 | Updated: 2026-12-23 -->
+<!-- VERSION: 2.5 | Updated: 2026-12-23 -->
 
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
@@ -1214,30 +1214,31 @@
       document.getElementById("adminCountBadge").textContent = `${rows.length} booking(s)`;
       document.getElementById("adminTableBody").innerHTML = rows.map(b => {
         const canDelete = b.status === "Completed" || b.status === "Cancelled";
+        const actionCell = canDelete
+          ? `<button type="button" onclick="deleteAdminBooking('${escapeHtml(b.bookingId)}','${escapeHtml(b.fullName)}','${escapeHtml(b.status)}')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 text-xs font-semibold transition">🗑 Delete</button>`
+          : `<span class="text-slate-300 font-medium select-none">—</span>`;
+
         return `
         <tr class="hover:bg-slate-50/80">
           <td class="py-3 px-4 font-mono text-xs font-bold text-brand-700">${escapeHtml(b.bookingId)}</td>
           <td class="py-3 px-4">
             <div class="font-medium text-slate-900">${escapeHtml(b.fullName)}</div>
             <div class="text-xs text-slate-500">${escapeHtml(b.mobileNumber)}</div>
-            ${b.message && b.message !== "None" ? `<div class="mt-1 text-xs text-slate-600 bg-slate-50 border rounded-lg px-2 py-1 max-w-xs">${escapeHtml(b.message)}</div>` : ""}
+            ${b.message && b.message !== "None" ? `<div class="mt-1 text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg px-2 py-1 max-w-xs"><span class="font-semibold">Concerns:</span> ${escapeHtml(b.message)}</div>` : ""}
           </td>
           <td class="py-3 px-4 text-xs">${escapeHtml(b.service)}</td>
           <td class="py-3 px-4 text-xs">
-            <div>${formatRegularDate(b.preferredDate)} · ${formatRegularTime(b.preferredTime)}</div>
-            ${b.checkedInAt ? `<div class="text-[11px] text-emerald-700">In: ${escapeHtml(b.checkedInAt)}</div>` : ""}
-            ${b.completedAt ? `<div class="text-[11px] text-slate-500">Out: ${escapeHtml(b.completedAt)}</div>` : ""}
+            <div class="font-semibold text-slate-900">${formatRegularDate(b.preferredDate)}</div>
+            <div class="text-slate-500">${formatRegularTime(b.preferredTime)}</div>
+            ${b.checkedInAt ? `<div class="text-[11px] text-sky-700 mt-0.5">In: ${escapeHtml(b.checkedInAt)}</div>` : ""}
+            ${b.completedAt ? `<div class="text-[11px] text-emerald-700">Out: ${escapeHtml(b.completedAt)}</div>` : ""}
           </td>
           <td class="py-3 px-4 text-xs font-semibold">
-            <select onchange="updateBookingStatus('${escapeHtml(b.bookingId)}', this.value)" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
+            <select onchange="updateBookingStatus('${escapeHtml(b.bookingId)}', this.value)" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800">
               ${["Pending", "Confirmed", "Checked-In", "Completed", "Cancelled"].map(st => `<option value="${st}" ${b.status === st ? "selected" : ""}>${st}</option>`).join("")}
             </select>
           </td>
-          <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-            <button type="button" onclick="updateBookingStatus('${escapeHtml(b.bookingId)}','Confirmed')" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold">Confirm</button>
-            <button type="button" onclick="updateBookingStatus('${escapeHtml(b.bookingId)}','Checked-In')" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-semibold">Check-In</button>
-            ${canDelete ? `<button type="button" onclick="deleteAdminBooking('${escapeHtml(b.bookingId)}','${escapeHtml(b.fullName)}','${escapeHtml(b.status)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold">Delete</button>` : ""}
-          </td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">${actionCell}</td>
         </tr>
       `;
       }).join("") || `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">No matching bookings.</td></tr>`;
